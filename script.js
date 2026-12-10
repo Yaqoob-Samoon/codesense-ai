@@ -218,7 +218,7 @@ async function runReview(mode, code) {
         finalSystemPrompt += `\n\nCRITICAL COMPANY GUIDELINES (You must strictly enforce these rules in your review):\n${state.guidelines}`;
     }
 
-    const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){CONFIG.model}:generateContent?key=${state.apiKey}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${CONFIG.model}:generateContent?key=${state.apiKey}`;
     const payload = {
         systemInstruction: { parts: [{ text: finalSystemPrompt }] },
         contents: [{ parts: [{ text: `Task: ${PROMPTS[mode]}\n\nCode:\n${code}` }] }]

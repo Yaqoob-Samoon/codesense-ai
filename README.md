@@ -1,64 +1,38 @@
-🧠 CodeSense AI - Enterprise Code Reviewer
+# CodeSense AI
 
-CodeSense AI is a lightweight, purely client-side web application that acts as an elite senior engineer. By integrating the Google Gemini API (gemini-2.5-flash), it provides deep, context-aware code reviews, security vulnerability scans, and visual architecture generation directly in your browser.
+A code reviewer that runs entirely in the browser. Paste code, pick a tab, and Google Gemini returns a review. There is no backend and nothing to install.
 
-✨ Key Features
+![CodeSense AI editor with sample code](docs/screenshot.png)
 
-Multi-Modal AI Analysis: Instantly analyze code for logic bugs, security vulnerabilities (OWASP), and cyclomatic complexity.
+## Features
 
-Visual Architecture Maps: Automatically parses your code structure and generates dynamic flowcharts and dependency graphs using Mermaid.js.
+- **Bug Hunter:** logic errors, off-by-one mistakes and unhandled exceptions
+- **Security Scan:** OWASP-style checks such as SQL injection, XSS and hardcoded secrets
+- **Code Quality:** a score out of 100 with a breakdown
+- **Architecture:** a Mermaid flowchart generated from the code
+- **Optimize:** suggested changes shown as a diff
+- **Team guidelines:** write your own rules and they are added to each review prompt (except Architecture)
+- **History:** past reviews are kept in the browser
 
-RAG Context Injection: Allows users to input custom "Company Guidelines" (Retrieval-Augmented Generation style) that strictly dictate how the AI reviews the code.
+## Tech stack
 
-Code Optimization: Rewrites inefficient code into clean, best-practice structures formatted in side-by-side diffs.
+HTML, CSS and vanilla JavaScript · Gemini API (`gemini-2.5-flash`) · highlight.js · marked · DOMPurify · Mermaid
 
-Privacy-First & Serverless: A 100% vanilla JavaScript frontend. API calls are made directly from your browser to Google AI Studio. Session history and API keys are stored safely in local browser storage.
+## Run it
 
-Live Syntax Highlighting: Integrated with Highlight.js for beautiful, auto-detected language formatting.
-
-🛠️ Tech Stack
-
-Frontend: HTML5, CSS3, Vanilla JavaScript (ES6+)
-
-AI Engine: Google Gemini API (gemini-2.5-flash)
-
-Libraries:
-
-highlight.js (Syntax highlighting)
-
-marked.js & DOMPurify (Safe Markdown rendering)
-
-mermaid.js (Architecture visualization)
-
-🚀 Getting Started
-
-Since this is a client-side application, no backend server or Node.js environment is required!
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/Yaqoob-Samoon/codesense-ai.git
 cd codesense-ai
+```
 
+Open `index.html` in a browser, then paste a free API key from [Google AI Studio](https://aistudio.google.com/app/apikey).
 
-2. Run the App
+## Good to know
 
-Simply open the index.html file in any modern web browser.
-(Tip: You can use VS Code's "Live Server" extension for a better development experience).
+- Your API key and review history are stored in `localStorage`. Don't use the app on a shared computer.
+- The code you review is sent to Google's Gemini API. Don't paste confidential code.
+- The "AI / Copy Suspicion" bar is a simple count of generic variable names, not a real plagiarism check.
 
-3. Initialize the AI
+## Author
 
-Get a free Gemini API Key from Google AI Studio.
-
-Paste the key into the CodeSense AI modal upon opening the app.
-
-Paste some code, select an analysis tab (Bug, Security, Architecture, etc.), and hit run!
-
-👨‍💻 Author
-
-Yaqoob Samoon
-
-Role: MERN Stack & AI Developer
-
-LinkedIn: linkedin.com/in/yaqoob-samoon
-
-GitHub: github.com/Yaqoob-Samoon
+**Yaqoob Samoon** · [GitHub](https://github.com/Yaqoob-Samoon) · [LinkedIn](https://www.linkedin.com/in/yaqoob-samoon-2a981a265/)
