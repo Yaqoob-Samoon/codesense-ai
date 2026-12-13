@@ -2,6 +2,8 @@
 
 A code reviewer that runs entirely in the browser. Paste code, pick a tab, and Google Gemini returns a review. There is no backend and nothing to install.
 
+**Try it:** https://yaqoob-samoon.github.io/codesense-ai/ (you'll need a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey); it's stored only in your browser)
+
 ![CodeSense AI editor with sample code](docs/screenshot.png)
 
 ## Features
